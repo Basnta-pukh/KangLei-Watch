@@ -22,6 +22,10 @@ Open [http://localhost:3000](http://localhost:3000). No API keys or paid service
 
 The map uses OpenStreetMap tiles when online. Seed locations are illustrative demonstrations, not live observations. The WhatsApp and satellite integrations are prototypes, not connected services. **Generate evidence packet** downloads a PDF containing the stored timeline and photographs; **Print again** opens a printable copy.
 
+## GitHub Pages
+
+The `Deploy to GitHub Pages` workflow publishes a static export from `main` to [the project site](https://basnta-pukh.github.io/KangLei-Watch/) after it is merged and the workflow completes. If deployment is not enabled for the repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The static site keeps demo data in each visitor's browser; no server or shared database is included.
+
 ## Data and deployment boundary
 
 This credential-free demonstration stores its data in the browser on one device; it is not a shared production database or an authenticated multi-user service. Uploaded images and local demo records remain in that browser. For a multi-user deployment, configure Supabase using the schema and row-level-security foundation in `supabase/migrations/001_initial_schema.sql`, then connect authenticated server-side APIs and private photo storage. Never put a Supabase service-role key in client code. Reporter contact details must remain access-controlled, and photos should be reviewed for faces and number plates before public sharing.
